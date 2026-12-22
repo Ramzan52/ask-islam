@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f6b45" />
+  <title>Ask Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=askislam14" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☪</text></svg>" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">☪</span>
+      <div>
+        <p class="eyebrow">Quran · Hadith · Namaz · Worship · Learn</p>
+        <h1>Ask Islam</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab active" type="button" data-view="home">Home</button>
+      <button class="tab" type="button" data-view="ask">Ask</button>
+      <button class="tab" type="button" data-view="quran">Quran</button>
+      <button class="tab" type="button" data-view="hadith">Hadith</button>
+      <button class="tab" type="button" data-view="namaz">Namaz</button>
+      <button class="tab" type="button" data-view="learn">Learn</button>
+      <button class="tab" type="button" data-view="more">More</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="view-home">
+      <button class="today-card" id="today-card" type="button">
+        <p class="kicker">Today</p>
+        <strong id="today-hijri">Loading Islamic date…</strong>
+        <span id="today-greg"></span>
+        <span id="today-next"></span>
+        <em id="today-holiday"></em>
+      </button>
+      <div class="hero hero-media">
+        <img src="images/hero-ask.jpg" alt="Mosque, crescent, and gold geometric pattern" />
+        <div>
+          <h2>Your Islamic day</h2>
+          <p>Prayer times, Quran, hadith, worship guides, zakat, and answers in one place.</p>
+          <div class="voice-row">
+            <button class="btn" id="home-continue" type="button">Start with Surah al-Fatihah</button>
+            <button class="btn ghost" type="button" data-go="ask">Ask a question</button>
+          </div>
+        </div>
+      </div>
+      <div class="home-grid">
+        <article class="panel ayah-day">
+          <p class="kicker" id="home-ayah-key">Ayah of the day</p>
+          <p class="ar" id="home-ayah-ar" dir="rtl"></p>
+          <p id="home-ayah-en"></p>
+          <p class="ur" id="home-ayah-ur" dir="rtl"></p>
+          <p class="status" id="home-ayah-status"></p>
+          <button class="btn ghost" id="home-ayah-open" type="button">Read in Quran</button>
+        </article>
+        <article class="panel">
+          <p class="kicker">Salah tracker</p>
+          <h3 id="home-salah">0 of 5 prayers marked today</h3>
+          <button class="btn" type="button" data-go="namaz">Open Namaz</button>
+        </article>
+      </div>
+      <div class="tool-grid">
+        <button class="tool-card" type="button" data-go="quran"><strong>Quran</strong><span>Read, listen, English and Urdu</span></button>
+        <button class="tool-card" type="button" data-go="hadith"><strong>Hadith</strong><span>Bukhari, Muslim, Abu Dawud</span></button>
+        <button class="tool-card" type="button" data-go="qibla"><strong>Qibla</strong><span>Direction and nearby mosques</span></button>
+        <button class="tool-card" type="button" data-go="worship"><strong>Worship</strong><span>Wudu, salah, Hajj, janazah</span></button>
+        <button class="tool-card" type="button" data-go="ramadan"><strong>Ramadan</strong><span>Sehri, iftar, fast log</span></button>
+        <button class="tool-card" type="button" data-go="zakat"><strong>Zakat</strong><span>Wealth and fitrana</span></button>
+        <button class="tool-card" type="button" data-go="tasbeeh"><strong>Tasbeeh</strong><span>Daily dhikr counter</span></button>
+        <button class="tool-card" type="button" data-go="calendar"><strong>Calendar</strong><span>Hijri dates and occasions</span></button>
+      </div>
+    </section>
+
+    <section class="view" id="view-ask" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-ask.jpg" alt="Mosque, crescent, and gold geometric pattern" />
+        <div>
+          <h2>Ask any Islamic question</h2>
+          <p>Type English, Urdu, or Roman Urdu. Say “biwi” or “ayat shadi ky bary may”. Voice search can listen in Urdu or English. Answers follow the language you asked in.</p>
+          <form class="search search-voice" id="ask-page-form">
+            <input id="ask-page-input" type="search" maxlength="240" placeholder="Example: ayat shadi ky bary may" />
+            <button type="submit">Ask</button>
+          </form>
+          <div class="voice-row">
+            <button class="btn ghost" id="btn-listen-ur" type="button">Listen Urdu</button>
+            <button class="btn ghost" id="btn-listen-en" type="button">Listen English</button>
+            <button class="btn ghost" id="btn-open-zakat" type="button">Zakat calculator</button>
+            <p class="hint" id="voice-status"></p>
+          </div>
+        </div>
+      </div>
+      <div class="levels" id="ask-levels"></div>
+      <p class="disclaimer">Answers show published sources. Personal cases such as marriage, divorce, or inheritance need a qualified scholar.</p>
+    </section>
+
+    <section class="view" id="view-namaz" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-namaz.jpg" alt="Mosque with a green dome at dawn" />
+        <div>
+          <h2>Namaz times</h2>
+          <p>Search any city in the world, or pick a common city. Pakistan cities use the Karachi method and Hanafi Asr by default.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <form class="world-search" id="namaz-city-search">
+          <label for="namaz-city-query">Search any city</label>
+          <div class="city-row">
+            <input id="namaz-city-query" type="search" maxlength="80" placeholder="Istanbul, Jakarta, Nairobi…" />
+            <button class="btn" type="submit">Find</button>
+          </div>
+          <div class="city-results" id="namaz-city-results"></div>
+        </form>
+        <div class="place-row">
+          <label>
+            City
+            <select id="namaz-city-select"></select>
+          </label>
+          <label>
+            Method
+            <select id="namaz-method-select"></select>
+          </label>
+          <label>
+            Asr
+            <select id="namaz-school-select">
+              <option value="0">Standard</option>
+              <option value="1">Hanafi</option>
+            </select>
+          </label>
+        </div>
+        <p class="status" id="namaz-status"></p>
+        <div class="namaz-head">
+          <div>
+            <p class="kicker" id="namaz-city-label">City</p>
+            <h3 id="namaz-next">Next prayer</h3>
+          </div>
+          <p class="hint" id="namaz-method"></p>
+        </div>
+        <div class="fast-row">
+          <article>
+            <p>Sehri ends</p>
+            <strong id="namaz-sehri">—</strong>
+            <span>Imsak</span>
+          </article>
+          <article>
+            <p>Iftar</p>
+            <strong id="namaz-iftar">—</strong>
+            <span>Maghrib</span>
+          </article>
+        </div>
+        <div class="prayer-grid" id="namaz-list"></div>
+        <div>
+          <p class="kicker">Today’s salah</p>
+          <div class="track-grid" id="salah-tracker"></div>
+          <p class="hint" id="salah-tracker-status"></p>
+        </div>
+        <p class="hint">Times are calculated. Confirm with your local mosque if they announce a different jamaat time. Islamic dates can differ by a day from local moon sighting.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-calendar" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-calendar.jpg" alt="Gold crescent in a green geometric medallion" />
+        <div>
+          <h2>Islamic calendar</h2>
+          <p>Today’s Hijri date, the current Islamic month, and listed occasions. Local moon sighting can move a date by one day.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="cal-today">
+          <p class="kicker">Current Islamic date</p>
+          <h3 id="cal-today-hijri">Loading…</h3>
+          <p class="ar" id="cal-today-ar"></p>
+          <p id="cal-today-greg"></p>
+          <p class="hint" id="cal-today-holiday"></p>
+        </div>
+        <div class="cal-nav">
+          <button class="btn ghost" id="cal-prev" type="button">Previous</button>
+          <strong id="cal-month-label">Rajab 1448 AH</strong>
+          <button class="btn ghost" id="cal-next" type="button">Next</button>
+        </div>
+        <button class="btn ghost cal-this" id="cal-this" type="button">This month</button>
+        <p class="status" id="cal-status"></p>
+        <div class="cal-week" aria-hidden="true">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <h3 class="events-title">Occasions this month</h3>
+        <ul class="cal-events" id="cal-events"></ul>
+      </div>
+    </section>
+
+    <section class="view" id="view-qibla" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-qibla.jpg" alt="The Kaaba in the courtyard of Masjid al-Haram" />
+        <div>
+          <h2>Qibla direction</h2>
+          <p>Find the direction of the Kaaba in Makkah from your location or from any city in the world.</p>
+        </div>
+      </div>
+
+      <div class="qibla-card">
+        <div class="compass" id="compass" aria-live="polite">
+          <div class="compass-ring" id="compass-ring">
+            <span class="cardinal n">N</span>
+            <span class="cardinal e">E</span>
+            <span class="cardinal s">S</span>
+            <span class="cardinal w">W</span>
+            <div class="kaaba" id="kaaba-mark" title="Kaaba">🕋</div>
+            <div class="needle" id="qibla-needle"></div>
+            <div class="compass-center"></div>
+          </div>
+        </div>
+
+        <div class="qibla-readout">
+          <p class="qibla-deg" id="qibla-deg">—</p>
+          <p class="qibla-turn" id="qibla-turn">Allow location to calculate the Qibla.</p>
+          <p class="qibla-meta" id="qibla-meta"></p>
+        </div>
+
+        <div class="qibla-actions">
+          <button class="btn" id="btn-locate" type="button">Use my location</button>
+          <button class="btn ghost" id="btn-compass" type="button">Enable compass</button>
+        </div>
+
+        <form class="world-search" id="qibla-city-search">
+          <label for="qibla-city-query">Search any city</label>
+          <div class="city-row">
+            <input id="qibla-city-query" type="search" maxlength="80" placeholder="Istanbul, Jakarta, Nairobi…" />
+            <button class="btn" type="submit">Find</button>
+          </div>
+          <div class="city-results" id="qibla-city-results"></div>
+        </form>
+
+        <form class="city-form" id="city-form">
+          <label for="city-select">Or choose a common city</label>
+          <div class="city-row">
+            <select id="city-select">
+              <option value="">Select a city</option>
+            </select>
+            <button class="btn ghost" type="submit">Show</button>
+          </div>
+        </form>
+        <button class="btn ghost" id="mosque-link" type="button">Find mosques nearby</button>
+        <p class="hint" id="qibla-hint">The same city is used for Namaz times. Location stays on this device. Compass needs a phone with a magnetometer.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-zakat" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-zakat.jpg" alt="Gold coins, a balance scale, and a green charity pouch" />
+        <div>
+          <h2>Zakat calculator</h2>
+          <p>Add gold, silver, cash, and other zakatable wealth. Nisab is 85 grams of gold or 595 grams of silver. After one lunar year, zakat is 2.5% of net wealth.</p>
+        </div>
+      </div>
+      <div class="zakat-layout">
+        <form class="panel zakat-form" id="zakat-form">
+          <label>
+            Currency
+            <select id="zakat-currency">
+              <option value="PKR">PKR</option>
+              <option value="AED">AED</option>
+              <option value="SAR">SAR</option>
+              <option value="USD">USD</option>
+              <option value="GBP">GBP</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </label>
+          <div class="zakat-grid">
+            <label>Gold (grams)<input id="zakat-gold-g" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Gold price per gram<input id="zakat-gold-price" type="number" min="0" step="0.01" placeholder="Today’s price" /></label>
+            <label>Silver (grams)<input id="zakat-silver-g" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Silver price per gram<input id="zakat-silver-price" type="number" min="0" step="0.01" placeholder="Today’s price" /></label>
+            <label>Cash and bank<input id="zakat-cash" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Business stock<input id="zakat-business" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Money owed to you<input id="zakat-owed" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Other assets<input id="zakat-other" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>Debts due now<input id="zakat-debts" type="number" min="0" step="0.01" placeholder="0" /></label>
+            <label>
+              Nisab basis
+              <select id="zakat-nisab">
+                <option value="silver">Silver · 595g</option>
+                <option value="gold">Gold · 85g</option>
+              </select>
+            </label>
+          </div>
+          <label class="check-row">
+            <input id="zakat-year" type="checkbox" checked />
+            Wealth has stayed at or above nisab for one lunar year
+          </label>
+          <div class="voice-row">
+            <button class="btn" type="submit">Calculate zakat</button>
+            <button class="btn ghost" id="zakat-reset" type="button">Reset</button>
+          </div>
+        </form>
+        <aside class="panel zakat-result" id="zakat-result">
+          <p class="kicker">Result</p>
+          <p class="zakat-due-label">Zakat due</p>
+          <strong id="zakat-due">PKR 0</strong>
+          <p id="zakat-status">Add today’s gold or silver price to find nisab.</p>
+          <dl>
+            <div><dt>Gold value</dt><dd id="zakat-gold-value">PKR 0</dd></div>
+            <div><dt>Silver value</dt><dd id="zakat-silver-value">PKR 0</dd></div>
+            <div><dt>Total assets</dt><dd id="zakat-assets">PKR 0</dd></div>
+            <div><dt>Net wealth</dt><dd id="zakat-net">PKR 0</dd></div>
+            <div><dt>Nisab</dt><dd id="zakat-nisab-value">Enter a metal price</dd></div>
+          </dl>
+          <p class="hint">This is a general calculation. Personal cases, jewelry rulings, and business details should be confirmed with a qualified scholar. Sources: Quran 9:60, 2:43; common nisab of 85g gold / 595g silver.</p>
+        </aside>
+      </div>
+      <form class="panel fitr-panel" id="fitr-form">
+        <p class="kicker">Zakat al-Fitr · Fitrana</p>
+        <h3>Before Eid prayer</h3>
+        <p class="hint">Pay for every person in the household. Enter the local amount for one sa' of staple food, or the cash value used in your city.</p>
+        <div class="zakat-grid">
+          <label>People in household<input id="fitr-people" type="number" min="0" step="1" placeholder="0" /></label>
+          <label>Amount per person<input id="fitr-amount" type="number" min="0" step="0.01" placeholder="Local fitrana" /></label>
+        </div>
+        <p class="zakat-due-label">Fitrana due</p>
+        <strong id="fitr-due">PKR 0</strong>
+      </form>
+    </section>
+
+    <section class="view" id="view-tasbeeh" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-tasbeeh.jpg" alt="Green prayer beads with gold spacers" />
+        <div>
+          <h2>Tasbeeh counter</h2>
+          <p>Tap to count dhikr taught by the Prophet ﷺ. The count stays on this device.</p>
+        </div>
+      </div>
+      <div class="panel tasbeeh-panel">
+        <div class="samples" id="tasbeeh-presets"></div>
+        <p class="ar" id="tasbeeh-ar" dir="rtl">سُبْحَانَ اللَّهِ</p>
+        <p id="tasbeeh-label">SubhanAllah</p>
+        <button class="tasbeeh-tap" id="tasbeeh-tap" type="button">
+          <strong id="tasbeeh-count">0</strong>
+          <span id="tasbeeh-target">Target 33</span>
+        </button>
+        <div class="tasbeeh-bar"><span id="tasbeeh-progress"></span></div>
+        <div class="voice-row">
+          <button class="btn ghost" id="tasbeeh-target-33" type="button">Target 33</button>
+          <button class="btn ghost" id="tasbeeh-target-100" type="button">Target 100</button>
+          <button class="btn" id="tasbeeh-reset" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-learn" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-learn.jpg" alt="Open Quran on a wooden stand beside a lantern" />
+        <div>
+          <h2>Learn</h2>
+          <p>Short duas and zikr of the Prophet ﷺ, major Islamic events, and well-known stories.</p>
+          <div class="voice-row">
+            <button class="chip" type="button" data-learn-lang="en">English</button>
+            <button class="chip" type="button" data-learn-lang="ur">اردو</button>
+          </div>
+        </div>
+      </div>
+      <div class="learn-tabs">
+        <button class="chip active" type="button" data-learn="dua">Duas</button>
+        <button class="chip" type="button" data-learn="zikr">Zikr</button>
+        <button class="chip" type="button" data-learn="history">History</button>
+        <button class="chip" type="button" data-learn="stories">Stories</button>
+      </div>
+      <div class="learn-panel" id="learn-dua"></div>
+      <div class="learn-panel" id="learn-zikr" hidden></div>
+      <div class="learn-panel" id="learn-history" hidden></div>
+      <div class="learn-panel" id="learn-stories" hidden></div>
+      <div id="dua-list" class="learn-grid"></div>
+      <div id="zikr-list" class="learn-grid" hidden></div>
+      <div id="history-list" class="learn-grid" hidden></div>
+      <div id="story-list" class="learn-grid" hidden></div>
+    </section>
+
+    <section class="view" id="view-quran" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-learn.jpg" alt="Open Quran on a wooden stand beside a lantern" />
+        <div>
+          <h2>Quran</h2>
+          <p>Read all 114 surahs with Arabic, English, and Urdu. Listen to each ayah. Your last place stays on this device.</p>
+        </div>
+      </div>
+      <div class="quran-layout">
+        <aside class="panel">
+          <label for="quran-search">Find a surah</label>
+          <input id="quran-search" type="search" maxlength="40" placeholder="Fatihah, 36, يس…" />
+          <div id="quran-continue" hidden></div>
+          <div class="surah-list" id="quran-surahs"></div>
+        </aside>
+        <div class="panel">
+          <div class="cal-nav">
+            <button class="btn ghost" id="quran-prev" type="button">Previous</button>
+            <strong id="quran-title">Quran</strong>
+            <button class="btn ghost" id="quran-next" type="button">Next</button>
+          </div>
+          <p class="status" id="quran-status"></p>
+          <div id="quran-reader" class="ayah-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-hadith" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-learn.jpg" alt="Open Quran on a wooden stand beside a lantern" />
+        <div>
+          <h2>Hadith</h2>
+          <p>Browse Sahih al-Bukhari, Sahih Muslim, and Sunan Abi Dawud. Search by words or hadith number. Urdu text loads with each page.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="place-row">
+          <label>
+            Collection
+            <select id="hadith-book">
+              <option value="bukhari">Sahih al-Bukhari</option>
+              <option value="muslim">Sahih Muslim</option>
+              <option value="abudawud">Sunan Abi Dawud</option>
+            </select>
+          </label>
+          <label>
+            Search
+            <input id="hadith-search" type="search" maxlength="80" placeholder="intention, zakat, 1…" />
+          </label>
+        </div>
+        <p class="status" id="hadith-status"></p>
+        <div class="learn-grid" id="hadith-list"></div>
+        <div class="cal-nav">
+          <button class="btn ghost" id="hadith-prev" type="button">Previous</button>
+          <strong id="hadith-page">Page 1</strong>
+          <button class="btn ghost" id="hadith-next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-worship" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-namaz.jpg" alt="Mosque with a green dome at dawn" />
+        <div>
+          <h2>Worship guide</h2>
+          <p>Wudu, ghusl, salah, janazah, Umrah, Hajj, the 99 Names, six kalimas, and morning and evening adhkar.</p>
+          <div class="voice-row">
+            <button class="chip" type="button" data-worship-lang="en">English</button>
+            <button class="chip" type="button" data-worship-lang="ur">اردو</button>
+          </div>
+        </div>
+      </div>
+      <div class="learn-tabs">
+        <button class="chip active" type="button" data-guide="wudu">Wudu</button>
+        <button class="chip" type="button" data-guide="ghusl">Ghusl</button>
+        <button class="chip" type="button" data-guide="salah">Salah</button>
+        <button class="chip" type="button" data-guide="rakat">Rak'ahs</button>
+        <button class="chip" type="button" data-guide="janazah">Janazah</button>
+        <button class="chip" type="button" data-guide="umrah">Umrah</button>
+        <button class="chip" type="button" data-guide="hajj">Hajj</button>
+        <button class="chip" type="button" data-guide="inheritance">Inheritance</button>
+      </div>
+      <div class="panel" id="guide-panel"></div>
+      <div class="panel">
+        <p class="kicker">99 Names of Allah</p>
+        <input id="names-search" type="search" maxlength="40" placeholder="Search a name" />
+        <div class="names-grid" id="names-grid"></div>
+      </div>
+      <div class="panel">
+        <p class="kicker">Six Kalimas</p>
+        <div class="learn-grid" id="kalima-list"></div>
+      </div>
+      <div class="panel">
+        <p class="kicker">Daily adhkar</p>
+        <div class="learn-tabs">
+          <button class="chip active" type="button" data-adhkar="morning">Morning</button>
+          <button class="chip" type="button" data-adhkar="evening">Evening</button>
+        </div>
+        <div class="learn-grid" id="adhkar-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-ramadan" hidden>
+      <div class="hero hero-media">
+        <img src="images/hero-calendar.jpg" alt="Gold crescent in a green geometric medallion" />
+        <div>
+          <h2>Ramadan companion</h2>
+          <p>Sehri and iftar follow your selected city. Mark each fast on this device. Pay zakat al-fitr before the Eid prayer.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="fast-row">
+          <article>
+            <p>Sehri ends</p>
+            <strong id="fast-sehri">—</strong>
+            <span>Imsak</span>
+          </article>
+          <article>
+            <p>Iftar</p>
+            <strong id="fast-iftar">—</strong>
+            <span>Maghrib</span>
+          </article>
+        </div>
+        <p id="fast-today">Today is not marked yet.</p>
+        <p class="hint" id="fast-count">0 fasts logged</p>
+        <div class="voice-row">
+          <button class="btn" id="fast-toggle" type="button">Mark today's fast</button>
+          <button class="btn ghost" type="button" data-go="zakat">Zakat al-Fitr</button>
+        </div>
+        <article class="learn-card">
+          <p class="kicker">Dua at iftar</p>
+          <p class="ar" dir="rtl">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p>
+          <p>The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills.</p>
+          <p class="hint">Abu Dawud 2357</p>
+        </article>
+        <article class="learn-card">
+          <p class="kicker">Intention</p>
+          <p>Make the intention to fast for Allah before Fajr. If you forget to say a set formula, the intention in the heart is enough.</p>
+        </article>
+        <h3>Recent fasts</h3>
+        <ul class="cal-events" id="fast-log"></ul>
+      </div>
+    </section>
+
+    <section class="view" id="view-more" hidden>
+      <div class="hero">
+        <h2>More tools</h2>
+        <p>Qibla, calendar, zakat, tasbeeh, worship guides, and Ramadan stay inside this app.</p>
+      </div>
+      <div class="tool-grid">
+        <button class="tool-card" type="button" data-go="qibla"><strong>Qibla</strong><span>Compass and city direction</span></button>
+        <button class="tool-card" type="button" data-go="calendar"><strong>Calendar</strong><span>Hijri month and occasions</span></button>
+        <button class="tool-card" type="button" data-go="zakat"><strong>Zakat</strong><span>Nisab, 2.5%, and fitrana</span></button>
+        <button class="tool-card" type="button" data-go="tasbeeh"><strong>Tasbeeh</strong><span>Count daily dhikr</span></button>
+        <button class="tool-card" type="button" data-go="worship"><strong>Worship</strong><span>Wudu, salah, Hajj, names</span></button>
+        <button class="tool-card" type="button" data-go="ramadan"><strong>Ramadan</strong><span>Fast log, sehri, iftar</span></button>
+        <button class="tool-card" type="button" data-go="learn"><strong>Learn</strong><span>Duas, history, stories</span></button>
+        <button class="tool-card" type="button" data-go="ask"><strong>Ask</strong><span>Ayat, hadith, and fatwa</span></button>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" id="ask-fab" type="button" aria-expanded="false" aria-controls="ask-chat">Ask</button>
+  <aside class="chat" id="ask-chat" aria-label="Ask Islam chat">
+    <header class="chat-head">
+      <div>
+        <strong>Ask Islam</strong>
+        <p>Ayat · Hadith · Fatwa</p>
+      </div>
+      <button class="icon-btn" id="ask-close" type="button" aria-label="Close chat">✕</button>
+    </header>
+    <div class="chat-log" id="ask-log"></div>
+    <p class="hint chat-voice" id="chat-voice-status"></p>
+    <form class="chat-form chat-voice-form" id="ask-form">
+      <input id="ask-input" type="search" maxlength="240" placeholder="Ask in English, Urdu, or Roman Urdu" />
+      <button class="btn ghost" id="btn-chat-listen-ur" type="button">اردو</button>
+      <button class="btn ghost" id="btn-chat-listen-en" type="button">EN</button>
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
+  <script src="cities.js?v=askislam9"></script>
+  <script src="lang.js?v=askislam12"></script>
+  <script src="fatwas.js?v=askislam10"></script>
+  <script src="fatwas-ur.js?v=askislam9"></script>
+  <script src="content.js?v=askislam9"></script>
+  <script src="worship-data.js?v=askislam14"></script>
+  <script src="ask-islam.js?v=askislam11"></script>
+  <script src="qibla.js?v=askislam9"></script>
+  <script src="prayer.js?v=askislam14"></script>
+  <script src="calendar.js?v=askislam9"></script>
+  <script src="learn.js?v=askislam9"></script>
+  <script src="zakat.js?v=askislam14"></script>
+  <script src="library.js?v=askislam14"></script>
+  <script src="worship.js?v=askislam14"></script>
+  <script src="home.js?v=askislam14"></script>
+  <script src="app.js?v=askislam14"></script>
+</body>
+</html>
